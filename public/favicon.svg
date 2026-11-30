@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#080808"/>
+  <g fill="#fff" transform="translate(32 32)">
+    <path d="M-3-7 0-27 3-7a7.6 7.6 0 0 0-6 0Z"/>
+    <path d="m3-7 16-13-10 18a7.6 7.6 0 0 0-6-5Z"/>
+    <path d="m9-2 20 2-20 3a7.6 7.6 0 0 0 0-5Z"/>
+    <path d="m9 4 10 18L3 9a7.6 7.6 0 0 0 6-5Z"/>
+    <path d="m3 9-3 20-3-20a7.6 7.6 0 0 0 6 0Z"/>
+    <path d="m-3 9-16 13L-9 4a7.6 7.6 0 0 0 6 5Z"/>
+    <path d="m-9 3-20-3 20-3a7.6 7.6 0 0 0 0 6Z"/>
+    <path d="m-9-4-10-18L-3-9a7.6 7.6 0 0 0-6 5Z"/>
+    <circle r="5"/>
+  </g>
+</svg>

@@ -9,7 +9,7 @@ const testimonials = [
     company: "EcoVenture",
     logoColor: "text-emerald-600",
     quote:
-      "Marwa revolutionized our manufacturing facility energy costs. We transitioned 80% of our daytime load to solar in just three months.",
+      "Poller revolutionized our manufacturing facility energy costs. We transitioned 80% of our daytime load to solar in just three months.",
     author: "Elena Rostova",
     role: "VP of Operations",
     avatar: "/images/engineer.jpg",
@@ -36,7 +36,7 @@ const testimonials = [
     company: "Solaria Corp",
     logoColor: "text-amber-600",
     quote:
-      "From feasibility planning through EPC execution, Marwa delivered exactly on budget with remarkable professionalism.",
+      "From feasibility planning through EPC execution, Poller delivered exactly on budget with remarkable professionalism.",
     author: "Sophia Alvarez",
     role: "Sustainability Lead",
     avatar: "/images/technician-solar.jpg",
@@ -54,7 +54,7 @@ export default function TestimonialsSection() {
               <span>Client Voices</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-tight">
-              Why travellers choose Marwa
+              Why travellers choose Poller
             </h2>
           </div>
 

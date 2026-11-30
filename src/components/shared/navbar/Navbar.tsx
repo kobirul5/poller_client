@@ -40,7 +40,7 @@ export default function Navbar() {
           <Link href="#hero" className="flex items-center group">
             <Image
               src="/logo/logo.png"
-              alt="Marwa Logo"
+              alt="Poller Logo"
               width={116}
               height={42}
               priority
@@ -83,6 +83,16 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="md:hidden mx-4 mt-2 overflow-hidden rounded-3xl border border-white/20 bg-neutral-900/95 p-5 backdrop-blur-2xl shadow-2xl text-white"
           >
+            <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10 px-2">
+              <Image
+                src="/logo/logo.png"
+                alt="Poller Logo"
+                width={100}
+                height={36}
+                className="h-6 w-auto object-contain"
+              />
+              <span className="text-[10px] text-white/50 uppercase tracking-widest font-semibold">Menu</span>
+            </div>
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link

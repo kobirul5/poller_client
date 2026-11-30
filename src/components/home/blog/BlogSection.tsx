@@ -43,7 +43,7 @@ export default function BlogSection() {
               <span>Latest News</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-neutral-950 leading-tight">
-              Why travellers choose Marwa
+              Why travellers choose Poller
             </h2>
           </div>
 

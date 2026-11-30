@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Marwa — Eco-Friendly Energy Solutions",
+  title: "Poller — Eco-Friendly Energy Solutions",
   description: "Eco-Friendly Energy Solutions For A Sustainable Future",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({

@@ -1,10 +1,29 @@
-export default function Home() {
+import { Navbar } from "@/components/shared/navbar";
+import { Footer } from "@/components/shared/footer";
+import { HeroSection } from "@/components/home/hero";
+import { AboutSection } from "@/components/home/about";
+import { FeaturesGridSection } from "@/components/home/features";
+import { ServicesSection } from "@/components/home/services";
+import { ProjectsSection } from "@/components/home/projects";
+import { TestimonialsSection } from "@/components/home/testimonials";
+import { BlogSection } from "@/components/home/blog";
+import { CtaSection } from "@/components/home/cta";
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8">
-      <h1 className="text-4xl font-bold tracking-tight">Home Page</h1>
-      <p className="mt-4 text-lg text-neutral-600">
-        Welcome to your new project.
-      </p>
-    </main>
+    <>
+      <Navbar />
+      <main id="main-content" className="w-full">
+        <HeroSection />
+        <AboutSection />
+        <FeaturesGridSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <TestimonialsSection />
+        <BlogSection />
+        <CtaSection />
+      </main>
+      <Footer />
+    </>
   );
 }

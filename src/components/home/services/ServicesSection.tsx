@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import ServicesTurbineVisual from "./ServicesTurbineVisual";
 
 const services = [
   {
@@ -58,16 +58,7 @@ export default function ServicesSection() {
             </div>
 
             {/* Turbine Visual */}
-            <div className="relative mt-12 h-64 sm:h-80 w-full overflow-hidden rounded-3xl border border-white/10">
-              <Image
-                src="/images/wind-dark.jpg"
-                alt="Wind turbine at night"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center grayscale contrast-125 opacity-75 transition-transform duration-700 hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08080a] via-transparent to-transparent" />
-            </div>
+            <ServicesTurbineVisual />
           </div>
 
           {/* Right Column: Interactive Service Rows */}

@@ -5,12 +5,12 @@ export interface OrbitImageItem {
 }
 
 export interface OrbitBreakpointConfig {
-  radius: number;
+  orbitRadius: number;
+  initialClusterRadius: number;
   cardSize: number;
   textInitialY: number;
-  emergeStartY: number;
-  emergedArcY: number;
-  spreadStep: number;
+  textInitialScale: number;
+  imageInitialScale: number;
 }
 
 export const ORBIT_IMAGES: OrbitImageItem[] = [
@@ -54,50 +54,50 @@ export const ORBIT_IMAGES: OrbitImageItem[] = [
 export function getOrbitConfigForWidth(width: number): OrbitBreakpointConfig {
   if (width < 640) {
     return {
-      radius: 148,
-      cardSize: 44,
-      textInitialY: 56,
-      emergeStartY: 220,
-      emergedArcY: 128,
-      spreadStep: 24,
+      orbitRadius: 154,
+      initialClusterRadius: 70,
+      cardSize: 46,
+      textInitialY: 32,
+      textInitialScale: 0.45,
+      imageInitialScale: 0.36,
     };
   }
   if (width < 768) {
     return {
-      radius: 225,
+      orbitRadius: 238,
+      initialClusterRadius: 102,
       cardSize: 68,
-      textInitialY: 72,
-      emergeStartY: 270,
-      emergedArcY: 158,
-      spreadStep: 36,
+      textInitialY: 38,
+      textInitialScale: 0.45,
+      imageInitialScale: 0.36,
     };
   }
   if (width < 1024) {
     return {
-      radius: 265,
-      cardSize: 80,
-      textInitialY: 82,
-      emergeStartY: 295,
-      emergedArcY: 175,
-      spreadStep: 42,
+      orbitRadius: 285,
+      initialClusterRadius: 118,
+      cardSize: 82,
+      textInitialY: 44,
+      textInitialScale: 0.45,
+      imageInitialScale: 0.36,
     };
   }
   if (width < 1280) {
     return {
-      radius: 305,
+      orbitRadius: 335,
+      initialClusterRadius: 134,
       cardSize: 96,
-      textInitialY: 92,
-      emergeStartY: 325,
-      emergedArcY: 192,
-      spreadStep: 48,
+      textInitialY: 48,
+      textInitialScale: 0.45,
+      imageInitialScale: 0.36,
     };
   }
   return {
-    radius: 345,
-    cardSize: 112,
-    textInitialY: 100,
-    emergeStartY: 355,
-    emergedArcY: 210,
-    spreadStep: 54,
+    orbitRadius: 385,
+    initialClusterRadius: 148,
+    cardSize: 116,
+    textInitialY: 54,
+    textInitialScale: 0.45,
+    imageInitialScale: 0.36,
   };
 }

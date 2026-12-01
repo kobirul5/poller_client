@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Sparkles, ArrowDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import HeroTurbineBackground from "./HeroTurbineBackground";
 
 export default function HeroSection() {

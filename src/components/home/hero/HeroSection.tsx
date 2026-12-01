@@ -1,26 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 import { Sparkles, ArrowDown } from "lucide-react";
+import HeroTurbineBackground from "./HeroTurbineBackground";
 
 export default function HeroSection() {
   return (
     <section id="hero" className="relative min-h-[92vh] sm:min-h-screen w-full overflow-hidden bg-neutral-950 flex flex-col justify-end pb-12 sm:pb-16 pt-32">
-      {/* Background Hero Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero-wind-turbine.jpg"
-          alt="Wind turbines on green hills"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        {/* Soft Vignette and Gradient Overlay for contrast and visual fidelity */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/35" />
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-black/30 pointer-events-none" />
-      </div>
+      {/* Animated Spinning Wind Turbines Landscape Background */}
+      <HeroTurbineBackground />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 sm:gap-12">
@@ -33,8 +21,7 @@ export default function HeroSection() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-white backdrop-blur-md mb-4 sm:mb-6"
             >
-              <Sparkles className="size-3.5 text-[#c0f339]" />
-              <span>Next-Gen Renewable Energy</span>
+              <span>New Technology 2026</span>
             </motion.div>
 
             {/* Main Headline */}

@@ -25,7 +25,7 @@ export default function NavbarActions({
 
       {/* Primary CTA Button */}
       <Link
-        href="#contact"
+        href="/#contact"
         className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#c0f339] px-5 py-2.5 text-xs font-semibold tracking-wide text-neutral-950 transition-all duration-200 hover:bg-[#b0e828] hover:shadow-[0_0_20px_rgba(192,243,57,0.45)] active:scale-95"
       >
         Contact Us

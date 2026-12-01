@@ -3,18 +3,21 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import NavbarActions from "./NavbarActions";
 
 const navLinks = [
-  { name: "Home", href: "#hero", active: true },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "Blog", href: "#blog" },
+  { name: "Home", href: "/#hero", active: true },
+  { name: "About", href: "/#about" },
+  { name: "Services", href: "/#services" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Blog", href: "/#blog" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -37,7 +40,7 @@ export default function Navbar() {
           }`}
         >
           {/* Logo */}
-          <Link href="#hero" className="flex items-center group">
+          <Link href="/#hero" className="flex items-center group">
             <Image
               src="/logo/logo.png"
               alt="Poller Logo"
@@ -55,7 +58,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 className={`relative px-4 py-1.5 text-xs font-medium transition-all duration-200 rounded-full ${
-                  link.active
+                  link.active && isHome
                     ? "bg-white text-neutral-950 font-semibold shadow-sm"
                     : "text-white/85 hover:text-white hover:bg-white/10"
                 }`}
@@ -100,7 +103,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    link.active
+                    link.active && isHome
                       ? "bg-[#c0f339] text-neutral-950 font-semibold"
                       : "text-white/80 hover:bg-white/10 hover:text-white"
                   }`}
@@ -110,7 +113,7 @@ export default function Navbar() {
               ))}
               <div className="pt-3 border-t border-white/10 mt-1">
                 <Link
-                  href="#contact"
+                  href="/#contact"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center rounded-xl bg-[#c0f339] py-3 text-xs font-bold text-neutral-950 transition-colors hover:bg-[#b0e828]"
                 >

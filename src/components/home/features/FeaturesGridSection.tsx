@@ -56,9 +56,7 @@ export default function FeaturesGridSection() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="flex-1 rounded-3xl border border-neutral-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md"
             >
-              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#c0f339]/25 text-neutral-900 mb-4">
-                <ShieldCheck className="size-5 text-neutral-900" />
-              </div>
+            
               <h3 className="text-lg font-bold tracking-tight text-neutral-950 mb-2">
                 Certified Green Solutions
               </h3>

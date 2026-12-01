@@ -5,11 +5,11 @@ import { motion, useReducedMotion } from "motion/react";
 export default function ServicesTurbineVisual() {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const hubX = 216;
+  const hubX = 220;
   const hubY = 186;
-  const baseY = 400;
-  const bladeLength = 166;
-  const bladeWidth = 12;
+  const baseY = 560;
+  const bladeLength = 172;
+  const bladeWidth = 12.5;
 
   const bladePath = `
     M ${-bladeWidth * 0.38} 0
@@ -22,20 +22,20 @@ export default function ServicesTurbineVisual() {
   `;
 
   return (
-    <div className="relative mt-8 sm:mt-10 h-72 sm:h-[340px] w-full overflow-hidden rounded-3xl bg-[#08080a]">
-      {/* Subtle Studio Rim Backlight */}
+    <div className="relative mt-8 sm:mt-10 h-[380px] sm:h-[460px] lg:h-[520px] w-full">
+      {/* Subtle Studio Rim Backlight — closest-side guarantees zero hard edge clipping */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute -inset-x-10 -inset-y-6"
         style={{
           background:
-            "radial-gradient(circle at 45% 46%, rgba(255,255,255,0.11) 0%, rgba(192,243,57,0.05) 34%, rgba(8,8,10,0) 70%)",
+            "radial-gradient(closest-side at 48% 36%, rgba(255,255,255,0.11) 0%, rgba(192,243,57,0.045) 45%, rgba(8,8,10,0) 92%)",
         }}
       />
 
       {/* Studio-Lit Spinning Wind Turbine */}
       <svg
-        viewBox="0 0 480 400"
+        viewBox="0 0 480 560"
         preserveAspectRatio="xMidYMid meet"
         aria-label="Animated studio-lit wind turbine"
         className="relative z-10 h-full w-full"
@@ -74,8 +74,8 @@ export default function ServicesTurbineVisual() {
           points={`
             ${hubX - 5.5},${hubY}
             ${hubX + 5.5},${hubY}
-            ${hubX + 11.5},${baseY}
-            ${hubX - 11.5},${baseY}
+            ${hubX + 14},${baseY}
+            ${hubX - 14},${baseY}
           `}
           fill="url(#studio-tower-grad)"
         />

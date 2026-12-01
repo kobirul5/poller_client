@@ -3,75 +3,63 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import CtaTurbineVisual from "./CtaTurbineVisual";
 
 export default function CtaSection() {
   return (
-    <section id="contact" className="relative w-full bg-[#c0f339] py-20 sm:py-28 overflow-hidden text-neutral-950">
-      {/* Decorative concentric wave circles */}
-      <div className="absolute -top-24 -right-24 size-[600px] rounded-full border border-neutral-950/10 pointer-events-none" />
-      <div className="absolute -top-48 -right-48 size-[840px] rounded-full border border-neutral-950/10 pointer-events-none" />
-      <div className="absolute -top-72 -right-72 size-[1080px] rounded-full border border-neutral-950/5 pointer-events-none" />
-
-      {/* Modern SVG Wind Turbine Silhouette graphic in background */}
-      <div className="absolute right-6 sm:right-24 bottom-0 opacity-20 pointer-events-none select-none">
-        <svg
-          width="320"
-          height="420"
-          viewBox="0 0 100 150"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* Tower */}
-          <path d="M48 150 L50 40 L52 150 Z" fill="currentColor" />
-          {/* Center Hub */}
-          <circle cx="50" cy="40" r="4" fill="currentColor" />
-          {/* Blade 1 */}
-          <path d="M50 40 Q48 10 50 0 Q52 10 50 40 Z" fill="currentColor" />
-          {/* Blade 2 */}
-          <path d="M50 40 Q75 55 85 62 Q72 50 50 40 Z" fill="currentColor" />
-          {/* Blade 3 */}
-          <path d="M50 40 Q25 55 15 62 Q28 50 50 40 Z" fill="currentColor" />
-        </svg>
-      </div>
+    <section
+      id="contact"
+      className="relative w-full overflow-hidden bg-[#bcf527] py-20 sm:py-28 text-neutral-950"
+    >
+      {/* Centered White Spinning Wind Turbine & Subtle Lime Halo */}
+      <CtaTurbineVisual />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Headline on Left */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column: Eyebrow, Headline & Bottom Line */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7"
+            className="lg:col-span-6 flex flex-col justify-between"
           >
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-950/20 bg-neutral-950/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-950 mb-3">
-              <span>Clean Energy Transition</span>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-900/80 mb-4">
+                Let&apos;s Create Together
+              </p>
+              <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-neutral-950 leading-[1.06]">
+                Ready to Go Solar? <br />
+                Let&apos;s Get Started!
+              </h2>
             </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-neutral-950 leading-[1.08]">
-              Ready to Go Solar? <br className="hidden sm:block" />
-              Let&apos;s Get Started!
-            </h2>
+
+            <div className="mt-12 sm:mt-20 h-px w-full max-w-md bg-neutral-950/35" />
           </motion.div>
 
-          {/* Copy and Button on Right */}
+          {/* Center Spacer for Turbine on Desktop */}
+          <div className="hidden lg:block lg:col-span-2" />
+
+          {/* Right Column: Copy & White Pill CTA */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5 flex flex-col items-start lg:items-end text-left lg:text-right"
+            className="lg:col-span-4 flex flex-col items-start justify-end lg:pt-24"
           >
-            <p className="text-sm sm:text-base font-medium text-neutral-900/80 max-w-md leading-relaxed mb-6">
-              Join thousands of homes and enterprises cutting emissions and energy
-              bills with our premier renewable energy infrastructure.
+            <p className="text-xs sm:text-[13px] font-medium text-neutral-900/85 max-w-sm leading-relaxed mb-6">
+              Join the movement toward sustainability and energy independence
+              today. Whether you&apos;re looking for expert solar, mechanical, or
+              electrical solutions, we&apos;re here to power your future.
             </p>
 
             <Link
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs sm:text-sm font-bold text-neutral-950 shadow-xl transition-all duration-200 hover:bg-neutral-100 hover:scale-105 active:scale-95"
+              href="#projects"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-xs font-bold text-neutral-950 shadow-sm transition-all duration-200 hover:bg-neutral-100 hover:scale-105 active:scale-95"
             >
-              <span>Get in touch</span>
-              <ArrowRight className="size-4" />
+              <span>View All Work</span>
+              <ArrowRight className="size-3.5" />
             </Link>
           </motion.div>
         </div>

@@ -1,49 +1,112 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import { Star } from "lucide-react";
+import TestimonialCard, { type TestimonialItem } from "./TestimonialCard";
 
-const testimonials = [
+const testimonials: TestimonialItem[] = [
   {
-    company: "EcoVenture",
-    logoColor: "text-emerald-600",
+    id: "t-software",
+    company: "Software",
+    brandType: "software",
+    rating: "4.9/5",
     quote:
-      "Poller revolutionized our manufacturing facility energy costs. We transitioned 80% of our daytime load to solar in just three months.",
+      "I was skeptical about solar savings, but now I'm saving over $200/month! Poller's installation was smooth and they handled all the paperwork.",
     author: "Elena Rostova",
-    role: "VP of Operations",
+    location: "San Diego, CA",
     avatar: "/images/engineer.jpg",
   },
   {
-    company: "Skyline Power",
-    logoColor: "text-blue-600",
+    id: "t-logoipsum",
+    company: "Logoipsum",
+    brandType: "logoipsum",
+    rating: "4.9/5",
+    quote:
+      "Poller revolutionized our manufacturing facility energy costs. We transitioned 80% of our daytime load to solar in just three months.",
+    author: "Janifa Rivera",
+    location: "Austin, TX",
+    avatar: "/images/technician-solar.jpg",
+  },
+  {
+    id: "t-cloudly",
+    company: "Cloudly",
+    brandType: "cloudly",
+    rating: "4.9/5",
     quote:
       "Their wind turbine engineering and maintenance support is world-class. Uptime has consistently hovered at 99.4% all year round.",
     author: "David Chen",
-    role: "Chief Technical Officer",
-    avatar: "/images/technician-solar.jpg",
-  },
-  {
-    company: "Verde Grid",
-    logoColor: "text-teal-600",
-    quote:
-      "Reliable battery storage integration helped our regional community overcome brownouts during extreme summer heatwaves.",
-    author: "Marcus Vance",
-    role: "Municipal Energy Director",
+    location: "San Francisco, CA",
     avatar: "/images/engineer.jpg",
   },
   {
-    company: "Solaria Corp",
-    logoColor: "text-amber-600",
+    id: "t-ecoventure",
+    company: "EcoVenture",
+    brandType: "ecoventure",
+    rating: "4.9/5",
+    quote:
+      "Reliable battery storage integration helped our regional community overcome brownouts during extreme summer heatwaves.",
+    author: "Marcus Vance",
+    location: "Denver, CO",
+    avatar: "/images/technician-solar.jpg",
+  },
+  {
+    id: "t-solaria",
+    company: "Solaria",
+    brandType: "solaria",
+    rating: "4.9/5",
     quote:
       "From feasibility planning through EPC execution, Poller delivered exactly on budget with remarkable professionalism.",
     author: "Sophia Alvarez",
-    role: "Sustainability Lead",
-    avatar: "/images/technician-solar.jpg",
+    location: "Seattle, WA",
+    avatar: "/images/engineer.jpg",
   },
 ];
 
 export default function TestimonialsSection() {
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const groupRef = useRef<HTMLDivElement>(null);
+  const groupWidthRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const speedRef = useRef(48);
+  const trackX = useMotionValue(0);
+
+  useEffect(() => {
+    const el = groupRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      groupWidthRef.current = el.getBoundingClientRect().width;
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useAnimationFrame((_, delta) => {
+    if (shouldReduceMotion) return;
+    const width = groupWidthRef.current;
+    if (width <= 0) return;
+
+    const safeDeltaSec = Math.min(delta, 50) / 1000;
+    const targetSpeed = isHoveredRef.current ? 0 : 48;
+    speedRef.current +=
+      (targetSpeed - speedRef.current) * Math.min(1, safeDeltaSec * 5);
+
+    const nextOffset =
+      (Math.abs(trackX.get()) + speedRef.current * safeDeltaSec) % width;
+    trackX.set(-nextOffset);
+  });
+
   return (
     <section className="w-full bg-[#08080a] py-24 sm:py-32 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -62,65 +125,71 @@ export default function TestimonialsSection() {
           <div className="flex items-center gap-3.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md self-start sm:self-auto">
             <div className="flex -space-x-2">
               <div className="size-7 rounded-full border-2 border-neutral-900 overflow-hidden relative">
-                <Image src="/images/engineer.jpg" alt="Reviewer" fill className="object-cover" />
+                <Image
+                  src="/images/engineer.jpg"
+                  alt="Reviewer"
+                  fill
+                  className="object-cover"
+                />
               </div>
               <div className="size-7 rounded-full border-2 border-neutral-900 overflow-hidden relative">
-                <Image src="/images/technician-solar.jpg" alt="Reviewer" fill className="object-cover" />
+                <Image
+                  src="/images/technician-solar.jpg"
+                  alt="Reviewer"
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
             <div>
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="size-3 fill-[#c0f339] text-[#c0f339]" />
+                  <Star
+                    key={i}
+                    className="size-3 fill-[#c0f339] text-[#c0f339]"
+                  />
                 ))}
               </div>
               <p className="text-[10px] text-neutral-400 mt-0.5">
-                <strong className="text-white font-semibold">4.9/5</strong> from 1,200+ reviews
+                <strong className="text-white font-semibold">4.9/5</strong> from
+                1,200+ reviews
               </p>
             </div>
           </div>
         </div>
 
-        {/* Testimonials 4-Column Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {testimonials.map((t, idx) => (
-            <motion.div
-              key={t.author}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-neutral-900 shadow-xl transition-all duration-300 hover:-translate-y-1"
-            >
-              <div>
-                {/* Company Logo tag */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className={`text-xs font-black tracking-tight uppercase ${t.logoColor}`}>
-                    {t.company}
-                  </span>
-                  <span className="text-neutral-300 text-xl font-serif leading-none">&ldquo;</span>
-                </div>
+        {/* Continuous Right-to-Left White Strip Marquee */}
+        <div
+          className={`w-full bg-white ${
+            shouldReduceMotion ? "overflow-x-auto" : "overflow-hidden"
+          }`}
+          onMouseEnter={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false;
+          }}
+        >
+          <motion.div
+            style={{ x: shouldReduceMotion ? 0 : trackX }}
+            className="flex w-max will-change-transform"
+          >
+            {/* Primary Set */}
+            <div ref={groupRef} className="flex shrink-0">
+              {testimonials.map((item) => (
+                <TestimonialCard key={item.id} item={item} />
+              ))}
+            </div>
 
-                {/* Quote */}
-                <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-600 mb-6 font-normal">
-                  {t.quote}
-                </p>
+            {/* Duplicate Set for Seamless Infinite Right-to-Left Loop */}
+            {!shouldReduceMotion && (
+              <div aria-hidden="true" className="flex shrink-0">
+                {testimonials.map((item) => (
+                  <TestimonialCard key={`${item.id}-dup`} item={item} />
+                ))}
               </div>
-
-              {/* Author Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-neutral-100">
-                <div className="relative size-9 shrink-0 overflow-hidden rounded-full bg-neutral-100 border border-neutral-200">
-                  <Image src={t.avatar} alt={t.author} fill className="object-cover" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-neutral-950 truncate">
-                    {t.author}
-                  </h4>
-                  <p className="text-[11px] text-neutral-500 truncate">{t.role}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+            )}
+          </motion.div>
         </div>
       </div>
     </section>

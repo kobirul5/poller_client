@@ -1,45 +1,79 @@
-# Poller — Eco-Friendly Energy Solutions
+<div align="center">
 
-A modern renewable energy landing page and web experience built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Motion** (`motion/react`).
+# ⚡ Poller — Eco-Friendly Energy Solutions
 
-Poller showcases clean wind, solar, and battery energy storage solutions through layered animated SVG wind turbines, scroll-choreographed orbital imagery, an infinite testimonial marquee, bento feature grids, and a custom animated 404 / Coming Soon experience.
+**A motion-rich renewable energy web experience built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Motion.**
 
----
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3.0-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Motion](https://img.shields.io/badge/Motion-14.14.0-FFF312?style=flat-square&logo=framer&logoColor=black)](https://motion.dev/)
+[![Bun](https://img.shields.io/badge/Bun-1.3.12-FBF0DF?style=flat-square&logo=bun&logoColor=black)](https://bun.sh/)
 
-## ✨ Features & Sections
+[Overview](#-overview) • [Engineering Highlights](#-engineering-highlights) • [Sections & Routes](#-sections--routes) • [Project Structure](#-project-structure) • [Getting Started](#-getting-started) • [Design System](#-design-system)
 
-### Landing Page (`/`)
-- **Floating Glassmorphism Navbar** (`src/components/shared/navbar`): Fixed pill navigation bar that adapts background opacity and blur on scroll, paired with a responsive animated mobile drawer menu (`Home`, `About`, `Services`, `Projects`, `Blog`, `Contact Us`).
-- **Hero Section** (`src/components/home/hero`): Multi-layered landscape backdrop combining sky/hills photography (`hero-hills-sky.jpg`), three animated SVG wind turbines with continuous rotor rotation, foreground hill occlusion (`hero-hills-foreground.png`), and a glassmorphic `254M+ kWh` clean energy metric card.
-- **About Orbit Showcase** (`src/components/home/about`): Scroll-triggered (`useInView`) choreography where the central copy scales into place and 7 renewable energy cards expand outward onto a continuously rotating orbital ring (`useAnimationFrame`), with counter-rotating upright cards, responsive breakpoint sizing, and hover slowdown.
-- **Key Advantages Bento Grid** (`src/components/home/features`): 3-column bento layout highlighting *Wind Energy 24/7*, *Certified Green Solutions*, *Community & Partnership* (avatar stack), and *Solar Installation*.
-- **Renewable Energy Services** (`src/components/home/services`): Dark `#08080a` split layout featuring an animated studio-lit SVG wind turbine alongside 5 interactive capability rows (*Solar PV Systems*, *Wind Farm Maintenance*, *Technical Consulting*, *Battery Energy Storage*, *Clean Transition Approach*).
-- **Selected Portfolio** (`src/components/home/projects`): 3-column project showcase (*Solar PV Systems — 45 MW*, *Wind Turbine Park — 120 MW*, *Hybrid Energy Grid — 85 MW*) with custom inverted corner-cutout image frames and lime action buttons.
-- **Client Voices Marquee** (`src/components/home/testimonials`): Seamless infinite right-to-left horizontal marquee powered by `useAnimationFrame` with hover-to-pause behavior and reduced-motion scroll fallback.
-- **Latest News / Blog** (`src/components/home/blog`): 3-column article grid with category badges, publication dates, and estimated read times.
-- **Solar CTA Banner** (`src/components/home/cta`): High-contrast lime (`#bcf527`) conversion section backed by a centered animated white SVG wind turbine.
-- **Footer** (`src/components/shared/footer`): Brand logo, interactive newsletter subscription form, 4-column link directory, contact details, and a dark sub-footer bar.
-
-### Custom 404 / Coming Soon Page (`not-found.tsx`)
-- **Pendulum Hanging Lamp** (`src/components/not-found/HangingLamp.tsx`): CSS keyframe-animated swinging overhead lamp (`@keyframes lamp-pendulum`) with a metallic SVG cone shade and soft volumetric light beam.
-- **Pre-Launch UI**: Gradient `"COMING SOON"` display heading, live 1-second countdown timer (`CountdownTimer.tsx`), email waitlist signup form (`WaitlistForm.tsx`), avatar stack social proof, and return-home link.
-
-> **Accessibility**: Continuous turbine, orbit, marquee, and pendulum animations respect `prefers-reduced-motion` (`useReducedMotion` / CSS media query).
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## 🌱 Overview
 
-| Category | Technology |
-| --- | --- |
-| **Framework** | Next.js `16.4.6` (App Router, `cacheComponents`, `partialPrefetching`, Turbopack) |
-| **UI Library** | React `19.3.0`, React DOM `19.3.0` |
-| **Language** | TypeScript `^5` (`strict: true`, `@/*` -> `./src/*`) |
-| **Styling** | Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`), `tw-animate-css` |
-| **Animations** | Motion for React (`motion` `^14.14.0`) & CSS Keyframes |
-| **Icons & Primitives** | `lucide-react`, `@base-ui/react`, `class-variance-authority`, `cn` |
-| **Linting** | ESLint `^9` (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`) |
-| **Package Manager** | Bun (`bun@1.3.12`) |
+**Poller** is a high-contrast, interactive front-end showcase for a clean energy brand spanning solar PV, wind infrastructure, battery storage, and grid consulting. Rather than relying on heavy video embeds or third-party carousel libraries, the site pairs photographic assets with **custom-engineered SVG turbine scenes**, **`useAnimationFrame`-driven orbital and marquee physics**, **CSS radial-fillet card geometry**, and an atmospheric **404 / Coming Soon** page illuminated by a swinging pendulum lamp.
+
+---
+
+## ✨ Engineering Highlights
+
+### 1. Multi-Layered Animated SVG Wind Turbines
+Three bespoke SVG turbine scenes adapt to light, dark, and brand-accent surfaces without video overhead:
+- **Hero Landscape (`HeroTurbineBackground.tsx`)**: Four-layer depth stack combining a sky backdrop (`hero-hills-sky.jpg`), three distance-scaled turbines rotating at staggered speeds (`15s`, `13s`, `10.5s`) with gradient-shaded towers/nacelles, a foreground hill cutout (`hero-hills-foreground.png`) for natural occlusion, and a contrast vignette.
+- **Studio-Lit Services Turbine (`ServicesTurbineVisual.tsx`)**: High-contrast metallic SVG turbine (`9.5s` rotation) lit by a radial studio rim backlight that fades smoothly into `#08080a`.
+- **CTA Banner Turbine (`CtaTurbineVisual.tsx`)**: 3/4-angled white SVG turbine (`11s` rotation) with an `feDropShadow` filter over a soft white halo on the `#bcf527` banner.
+- **Zero-Wobble Rotor Math**: Each rotor embeds an invisible symmetric bounding circle (`fillOpacity={0}`) paired with `transformBox: "fill-box"` and `transformOrigin: "center"` so blades spin cleanly around `(0, 0)`.
+
+### 2. Scroll-Choreographed Orbital Gallery (`AboutSection.tsx` & `aboutOrbitData.ts`)
+- Triggers on scroll via `useInView` (`once: true, amount: 0.22`): central typography scales up (`0.45 → 1`), then 7 energy cards expand outward at `760ms` into a circular orbit (`1720ms`).
+- Driven by `useAnimationFrame` (`12°/s`) with smooth hover deceleration (`3.5°/s`) and counter-rotation (`useTransform(orbitAngle, (a) => -a)`) so every photo stays upright while orbiting.
+- Dynamically recalculates `orbitRadius`, `initialClusterRadius`, `cardSize`, and initial offsets across 5 responsive viewport breakpoints (`<640px`, `<768px`, `<1024px`, `<1280px`, `≥1280px`).
+
+### 3. Physics-Smoothed Infinite Marquee (`TestimonialsSection.tsx`)
+- Measures card strip width dynamically with `ResizeObserver` and drives seamless right-to-left scrolling (`48px/s`) via `useAnimationFrame`.
+- Decelerates smoothly to `0px/s` on pointer hover using exponential damping, without CSS keyframe jumps.
+
+### 4. Inverted Corner-Cutout Cards (`ProjectCard.tsx`)
+- Renders a `60px × 60px` bottom-right cutout pocket with two `18px` `radial-gradient` convex fillets bridging the image borders smoothly into a floating `#c6f436` action button.
+
+### 5. Volumetric Pendulum 404 / Coming Soon (`not-found.tsx`)
+- A metallic SVG cone lamp swings on a `6.6s` sinusoidal CSS pendulum (`@keyframes lamp-pendulum` in `src/app/globals.css`), casting a Gaussian-blurred volumetric light cone (`mixBlendMode: "screen"`) over a `"COMING SOON"` display header, live 1-second countdown timer, waitlist form, and social proof stack.
+
+### 6. Motion Accessibility
+- Every continuous animation—hero/services/CTA rotors, about orbit, testimonial marquee, and the 404 hanging lamp—checks `useReducedMotion()` or `@media (prefers-reduced-motion: reduce)`, gracefully pausing or falling back to native horizontal scrolling.
+
+---
+
+## 🧭 Sections & Routes
+
+### Homepage (`/`) — `src/app/page.tsx`
+
+| Order | Section / Anchor | Component | Key Highlights |
+| :---: | --- | --- | --- |
+| — | Fixed Header | `Navbar` / `NavbarActions` | Scroll-reactive glassmorphism pill bar, desktop pill nav, search button, `#c0f339` CTA, animated mobile drawer |
+| 1 | `#hero` | `HeroSection` | 4-layer spinning wind turbine landscape, `"New Technology 2026"` badge, `254M+ kWh` glass metric card, scroll cue |
+| 2 | `#about` | `AboutSection` | Responsive 7-card orbital ring with hover slow-down, counter-rotating cards, `"Explore More"` CTA |
+| 3 | Advantages | `FeaturesGridSection` | 3-column Bento grid (*Wind Energy 24/7*, *Certified Green Solutions*, *Community & Partnership*, *Solar Installation*) |
+| 4 | `#services` | `ServicesSection` | Dark `#08080a` split view with studio-lit SVG turbine & 5 capability rows (*Solar PV*, *Wind Maintenance*, *Consulting*, *Storage*, *Clean Transition*) |
+| 5 | `#projects` | `ProjectsSection` | 3 portfolio cards (*45 MW* Solar, *120 MW* Wind Park, *85 MW* Hybrid Grid) with inverted corner-cutout action pockets |
+| 6 | Client Voices | `TestimonialsSection` | `4.9/5` (`1,200+ reviews`) badge + infinite horizontal marquee of 5 company review cards |
+| 7 | `#blog` | `BlogSection` | 3-column article grid with category pills, publish dates, and read times |
+| 8 | `#contact` | `CtaSection` | High-contrast `#bcf527` solar conversion banner with angled white spinning turbine & `"View All Work"` CTA |
+| — | Footer | `Footer` / `FooterLinks` | Client-side newsletter signup with confirmation state, 4-column link directory, contact bar, dark sub-footer |
+
+### Fallback Route (`/*`) — `src/app/not-found.tsx`
+
+| Route | Component | Key Highlights |
+| --- | --- | --- |
+| Any unmatched URL | `NotFoundPage` | Shared `Navbar`, `HangingLamp` volumetric pendulum, `ComingSoonMessage`, live `CountdownTimer`, `WaitlistForm`, `SocialProof`, `ReturnHomeLink` |
 
 ---
 
@@ -47,33 +81,35 @@ Poller showcases clean wind, solar, and battery energy storage solutions through
 
 ```text
 ├── public/
-│   ├── images/                     # Local photography & layered hero landscape assets
-│   ├── logo/                       # Light, dark, and icon brand logos
-│   ├── favicon.ico / .png / .svg   # Site favicons
+│   ├── images/                         # Local photography & layered hero hills assets (14 files)
+│   ├── logo/                           # logo.png, logo-dark.png, logo-icon.png
+│   └── favicon.{ico,png,svg}           # Multi-format favicons
 ├── src/
 │   ├── app/
-│   │   ├── globals.css             # Tailwind v4 entry & lamp pendulum keyframes
-│   │   ├── layout.tsx              # Root layout, metadata, smooth scrolling
-│   │   ├── page.tsx                # Homepage section composition
-│   │   └── not-found.tsx           # Custom 404 / Coming Soon route
+│   │   ├── globals.css                 # Tailwind v4 import & @keyframes lamp-pendulum
+│   │   ├── layout.tsx                  # Root HTML layout, metadata, smooth scrolling
+│   │   ├── page.tsx                    # Homepage composition
+│   │   └── not-found.tsx               # Custom 404 / Coming Soon entry
 │   └── components/
 │       ├── home/
-│       │   ├── hero/               # HeroSection, HeroTurbineBackground
-│       │   ├── about/              # AboutSection, aboutOrbitData
-│       │   ├── features/           # FeaturesGridSection
-│       │   ├── services/           # ServicesSection, ServicesTurbineVisual
-│       │   ├── projects/           # ProjectsSection, ProjectCard
-│       │   ├── testimonials/       # TestimonialsSection, TestimonialCard
-│       │   ├── blog/               # BlogSection
-│       │   └── cta/                # CtaSection, CtaTurbineVisual
-│       ├── not-found/              # NotFoundPage, HangingLamp, CountdownTimer, WaitlistForm, etc.
+│       │   ├── hero/                   # HeroSection, HeroTurbineBackground
+│       │   ├── about/                  # AboutSection, aboutOrbitData
+│       │   ├── features/               # FeaturesGridSection
+│       │   ├── services/               # ServicesSection, ServicesTurbineVisual
+│       │   ├── projects/               # ProjectsSection, ProjectCard
+│       │   ├── testimonials/           # TestimonialsSection, TestimonialCard
+│       │   ├── blog/                   # BlogSection
+│       │   └── cta/                    # CtaSection, CtaTurbineVisual
+│       ├── not-found/                  # NotFoundPage, HangingLamp, ComingSoonContent,
+│       │                               # ComingSoonMessage, CountdownTimer, WaitlistForm,
+│       │                               # SocialProof, ReturnHomeLink
 │       └── shared/
-│           ├── navbar/             # Navbar, NavbarActions
-│           └── footer/             # Footer, FooterLinks
-├── next.config.ts                  # Next.js & Turbopack CSS loader config
-├── eslint.config.mjs               # ESLint flat config
-├── tsconfig.json                   # TypeScript compiler options
-└── package.json                    # Dependencies and scripts
+│           ├── navbar/                 # Navbar, NavbarActions
+│           └── footer/                 # Footer, FooterLinks
+├── next.config.ts                      # cacheComponents, partialPrefetching, Turbopack CSS loader
+├── eslint.config.mjs                   # ESLint 9 flat config (next/core-web-vitals & typescript)
+├── tsconfig.json                       # Strict TypeScript config with @/* -> ./src/*
+└── package.json                        # Dependencies & scripts
 ```
 
 ---
@@ -81,9 +117,16 @@ Poller showcases clean wind, solar, and battery energy storage solutions through
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Bun](https://bun.sh/) (recommended, `bun.lock` included) or [Node.js](https://nodejs.org/) 20+
+- **[Bun](https://bun.sh/)** `1.3+` (recommended — `bun.lock` is included) or **Node.js** `20+`
 
-### 1. Install dependencies
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kobirul5/poller_client.git
+cd poller_client
+```
+
+### 2. Install dependencies
 
 ```bash
 bun install
@@ -91,7 +134,7 @@ bun install
 npm install
 ```
 
-### 2. Run the development server
+### 3. Start the development server
 
 ```bash
 bun dev
@@ -99,24 +142,36 @@ bun dev
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the site. To preview the custom 404 / Coming Soon page, visit any unmatched route such as [http://localhost:3000/coming-soon](http://localhost:3000/coming-soon).
+Visit [http://localhost:3000](http://localhost:3000) for the main landing page, or any unmatched path such as [http://localhost:3000/coming-soon](http://localhost:3000/coming-soon) to preview the animated 404 / Coming Soon experience.
 
 ---
 
-## 📜 Available Scripts
+## 📜 Scripts & Tooling
 
 | Command | Description |
 | --- | --- |
 | `bun dev` / `npm run dev` | Starts the Next.js development server |
-| `bun run build` / `npm run build` | Builds the application for production |
-| `bun start` / `npm run start` | Runs the production server |
-| `bun run lint` / `npm run lint` | Runs ESLint across the codebase |
+| `bun run build` / `npm run build` | Creates an optimized production build (`next build`) |
+| `bun start` / `npm run start` | Serves the production build (`next start`) |
+| `bun run lint` / `npm run lint` | Runs ESLint 9 (`core-web-vitals` + `typescript` rules) |
+
+### Notable Configuration (`next.config.ts`)
+- **`cacheComponents: true`** & **`partialPrefetching: true`** enabled in Next.js 16.
+- **Turbopack CSS rule** configured with `@tailwindcss/turbopack` (`4.3.3`) for `*.css` files.
 
 ---
 
-## 🎨 Design Tokens
+## 🎨 Design System
 
-- **Primary Accent**: `#c0f339` / `#bcf527` / `#c6f436` (Lime Green)
-- **Dark Surfaces**: `#08080a`, `#111113`
-- **Light Surfaces**: `#ffffff`, `#fcfcfd`
-- **Typography**: System sans-serif (`font-sans`) with tight display tracking and high-contrast headings (`#0a0a0a` on light, `#ffffff` on dark)
+| Token | Value | Usage |
+| --- | --- | --- |
+| **Brand Lime** | `#c0f339` / `#bcf527` / `#c6f436` | Primary CTAs, category pills, service accents, conversion banner |
+| **Obsidian Dark** | `#08080a` / `#111113` | Services section, testimonials section, sub-footer, 404 canvas |
+| **Clean Light** | `#ffffff` / `#fcfcfd` | About, Bento features, Projects, Blog, and Footer surfaces |
+| **Typography & Borders** | `#0a0a0a`, `#525252`, `white/15` | High-contrast headings, subtle body copy, glassmorphism borders |
+
+---
+
+<div align="center">
+  <sub>Built with Next.js 16, Tailwind CSS v4, and Motion — Powered by Clean Energy.</sub>
+</div>
